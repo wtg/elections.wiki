@@ -146,19 +146,6 @@ CONSTRAINT `officer_fk1`
   ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
-CREATE TABLE IF NOT EXISTS `rpielections`.`assistants` (
-`assistant_id` INT NOT NULL,
-`rcs_id` VARCHAR(45) NOT NULL,
-`candidate` VARCHAR(45) NOT NULL,
-PRIMARY KEY (`assistant_id`),
-INDEX `assistants_fk1_idx` (`rcs_id` ASC),
-CONSTRAINT `assistants_fk1`
-  FOREIGN KEY (`rcs_id`)
-  REFERENCES `rpielections`.`candidates` (`rcs_id`)
-  ON DELETE NO ACTION
-  ON UPDATE NO ACTION)
-ENGINE = InnoDB;
-
 CREATE TABLE IF NOT EXISTS `rpielections`.`log` (
 `log_id` INT NOT NULL AUTO_INCREMENT,
 `rcs_id` VARCHAR(45) NOT NULL,
