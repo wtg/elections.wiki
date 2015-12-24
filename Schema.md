@@ -1,4 +1,4 @@
-The schema is `v2.0`. For older versions, view the history of this wiki page.
+The schema is `v2.1`. For older versions, view the history of this wiki page.
 
 ### SQL Creation Script
 
@@ -84,6 +84,24 @@ CREATE TABLE IF NOT EXISTS `rpielections`.`candidate_data` (
 `platform` TEXT DEFAULT NULL,
 `video_url` VARCHAR(2000) DEFAULT NULL,
 PRIMARY KEY (`rcs_id`))
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `rpielections`.`assistants` (
+  `assistant_id` INT NOT NULL AUTO_INCREMENT,
+  `rcs_id` VARCHAR(45) NOT NULL,
+  `candidate_rcs_id` VARCHAR(45) NOT NULL,
+  `first_name` VARCHAR(45) NOT NULL,
+  `middle_name` VARCHAR(45) NOT NULL,
+  `last_name` VARCHAR(45) NOT NULL,
+  `preferred_name` VARCHAR(45) NULL,
+  `rin` VARCHAR(9) NOT NULL,
+  PRIMARY KEY (`assistant_id`),
+  INDEX `assistant_fk1_idx` (`rcs_id` ASC),
+  CONSTRAINT `assistant_fk1`
+    FOREIGN KEY (`rcs_id`)
+    REFERENCES `rpielections`.`candidates` (`rcs_id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `rpielections`.`nominations` (
@@ -180,3 +198,7 @@ SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 ```
+
+### Diagram
+
+![Schema Image](http://i.imgur.com/8vyu43w.png)
