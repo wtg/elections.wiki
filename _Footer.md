@@ -1,1 +1,1 @@
-This project was created by the [Web Technologies Group](http://www.rpiwtg.com/) during the 2015-2016 term, under the chairmanship of [Justin Etzine '18](http://github.com/justetz).
+This project was created by the RPI [Web Technologies Group](http://www.rpiwtg.com/) during the 2015-2016 term, under the chairmanship of [Justin Etzine '18](http://github.com/justetz). WebTech is a committee of the [Rensselaer Union Student Senate](http://studentsenate.rpi.edu/).
