@@ -1,0 +1,1 @@
+This project was created by the [Web Technologies Group](http://www.rpiwtg.com/) during the 2015-2016 term, under the chairmanship of [Justin Etzine '18](http://github.com/justetz).
